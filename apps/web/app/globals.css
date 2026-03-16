@@ -1,0 +1,303 @@
+:root {
+  --bg: #f4efe3;
+  --panel: rgba(255, 250, 240, 0.92);
+  --panel-strong: #fff8eb;
+  --ink: #1c2a2a;
+  --muted: #61706e;
+  --accent: #0f766e;
+  --accent-2: #b45309;
+  --line: rgba(28, 42, 42, 0.12);
+  --shadow: 0 24px 80px rgba(25, 38, 37, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(circle at top left, rgba(15, 118, 110, 0.18), transparent 30%),
+    radial-gradient(circle at top right, rgba(180, 83, 9, 0.16), transparent 24%),
+    linear-gradient(180deg, #f7f0e3 0%, #efe5d0 100%);
+  color: var(--ink);
+}
+
+body {
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.page-shell {
+  min-height: 100vh;
+  padding: 32px 20px 48px;
+}
+
+.hero {
+  max-width: 1200px;
+  margin: 0 auto 20px;
+  display: grid;
+  gap: 16px;
+}
+
+.hero-card {
+  padding: 28px;
+  border: 1px solid var(--line);
+  background: rgba(255, 248, 235, 0.78);
+  backdrop-filter: blur(12px);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 12px;
+  color: var(--accent);
+  margin: 0 0 10px;
+  font-family: "Avenir Next", "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 5vw, 4.4rem);
+  line-height: 0.95;
+  font-family: "Avenir Next Condensed", "Avenir Next", "Gill Sans", sans-serif;
+}
+
+.hero p {
+  margin: 0;
+  max-width: 800px;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.workspace {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.85fr);
+  gap: 20px;
+}
+
+.panel {
+  background: var(--panel);
+  border-radius: 28px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px);
+}
+
+.chat-panel {
+  padding: 22px;
+}
+
+.chat-log {
+  display: grid;
+  gap: 14px;
+  max-height: 66vh;
+  overflow: auto;
+  padding-right: 6px;
+  margin-bottom: 18px;
+}
+
+.bubble {
+  border-radius: 24px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  white-space: pre-wrap;
+}
+
+.bubble.user {
+  background: rgba(15, 118, 110, 0.08);
+  margin-left: 44px;
+}
+
+.bubble.assistant {
+  background: var(--panel-strong);
+  margin-right: 44px;
+}
+
+.bubble-label {
+  display: inline-flex;
+  margin-bottom: 8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(28, 42, 42, 0.06);
+  font-size: 12px;
+  font-family: "Avenir Next", "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+.composer {
+  display: grid;
+  gap: 12px;
+}
+
+.composer textarea {
+  width: 100%;
+  min-height: 120px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.7);
+  resize: vertical;
+}
+
+.composer-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ghost,
+.primary,
+.upload-label {
+  border-radius: 999px;
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+}
+
+.primary {
+  background: linear-gradient(135deg, var(--accent), #115e59);
+  color: white;
+  border: none;
+}
+
+.upload-label input {
+  display: none;
+}
+
+.sidebar {
+  padding: 22px;
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
+.card {
+  padding: 18px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid var(--line);
+}
+
+.card h3 {
+  margin: 0 0 12px;
+  font-family: "Avenir Next", "Trebuchet MS", "Segoe UI", sans-serif;
+  font-size: 1rem;
+}
+
+.card pre {
+  margin: 0;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  overflow: auto;
+}
+
+.pill-row,
+.file-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-family: "Avenir Next", "Trebuchet MS", "Segoe UI", sans-serif;
+  border: 1px solid transparent;
+}
+
+.pill.idle,
+.pill.queued {
+  background: rgba(28, 42, 42, 0.08);
+  color: var(--ink);
+}
+
+.pill.running {
+  background: rgba(180, 83, 9, 0.12);
+  color: var(--accent-2);
+}
+
+.pill.succeeded {
+  background: rgba(15, 118, 110, 0.12);
+  color: var(--accent);
+}
+
+.pill.failed,
+.pill.needs_input {
+  background: rgba(185, 28, 28, 0.12);
+  color: #991b1b;
+}
+
+.meta-label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.evidence-item,
+.method-item {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.evidence-item:first-child,
+.method-item:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.evidence-title,
+.method-name {
+  margin: 0 0 6px;
+  font-weight: 600;
+}
+
+.evidence-snippet,
+.method-copy,
+.support-copy {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.support-grid {
+  display: grid;
+  gap: 12px;
+}
+
+@media (max-width: 960px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .chat-log {
+    max-height: none;
+  }
+
+  .bubble.user,
+  .bubble.assistant {
+    margin: 0;
+  }
+}
